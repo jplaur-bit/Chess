@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Matches</title>
+</head>
+<body>
+ <h1>All matches</h1>
+ <table border="1" cellpadding="6">
+  <tr>
+    <th>ID</th><th>White</th><th>Black</th>
+    <th>Opening</th><th>Turns</th><th>Winner</th> 
+  </tr>
+  {% for g in games %} 
+  <tr>
+     <td>{{ g.id }}</td>
+     <td>{{ g.white_rating }}</td>
+     <td>{{ g.black_rating }}</td>
+     <td>{{ g.opening }}</td>
+     <td>{{ g.turns }}</td>
+     <td>{{ g.winner }}</td> 
+  </tr> 
+  {% endfor %}
+</table>
+</body>
+</html>
