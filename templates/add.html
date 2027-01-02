@@ -2,27 +2,36 @@
 <html>
 <head>
   <title>Add Match</title>
-  </head>
-  <body>
-    <h1>Add a match</h1>
-      <form method="post">
-          <p>White rating:
-                <input type="number" name="white_rating" required></p>
-                    <p>Black rating:
-                          <input type="number" name="black_rating" required></p>
-                              <p>Opening:
-                                    <input type="text" name="opening" required></p>
-                                        <p>Number of turns:
-                                              <input type="number" name="turns" required></p>
-                                                  <p>Winner:
-                                                        <select name="winner" required>
-                                                                <option value="">-- choose --</option>
-                                                                        <option value="white">White</option>
-                                                                                <option value="black">Black</option>
-                                                                                        <option value="draw">Draw</option>
-                                                                                              </select></p>
-                                                                                                  <button type="submit">Save match</button>
-                                                                                                    </form>
-                                                                                                      <p><a href="/games">Back to all matches</a></p>
-                                                                                                      </body>
-                                                                                                      </html>
+</head>
+<body>
+  <h1>Add a match</h1>
+
+  {% if error %}
+  <p style="color:red"><b>{{ error }}</b></p>
+  {% endif %}
+
+  <form method="post">
+    <p>White rating:
+      <input type="number" name="white_rating" min="100" max="3200"
+             value="{{ form.get('white_rating', '') }}" required></p>
+    <p>Black rating:
+      <input type="number" name="black_rating" min="100" max="3200"
+             value="{{ form.get('black_rating', '') }}" required></p>
+    <p>Opening:
+      <input type="text" name="opening" maxlength="100"
+             value="{{ form.get('opening', '') }}" required></p>
+    <p>Number of turns:
+      <input type="number" name="turns" min="1" max="500"
+             value="{{ form.get('turns', '') }}" required></p>
+    <p>Winner:
+      <select name="winner" required>
+        <option value="">-- choose --</option>
+        <option value="white" {% if form.get('winner') == 'white' %}selected{% endif %}>White</option>
+        <option value="black" {% if form.get('winner') == 'black' %}selected{% endif %}>Black</option>
+        <option value="draw" {% if form.get('winner') == 'draw' %}selected{% endif %}>Draw</option>
+      </select></p>
+    <button type="submit">Save match</button>
+  </form>
+  <p><a href="/games">Back to all matches</a></p>
+</body>
+</html>
